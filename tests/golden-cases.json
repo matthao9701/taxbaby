@@ -1,0 +1,333 @@
+{
+  "version": "1.0.0",
+  "description": "TaxBaby 15 条边界判例门禁集（覆盖零收入、免税线、1-7档个税、房贷/租房互斥、高频加油/烟酒/网购数码及控制器拦截场景）",
+  "cases": [
+    {
+      "id": "GC-01",
+      "name": "零收入零消费边界",
+      "input": { "regionId": "cn-2026", "monthlyIncome": 0 },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 0,
+        "annualIit": 0,
+        "totalVat": 0,
+        "totalExcise": 0,
+        "totalSurtax": 0,
+        "totalIndirectTax": 0,
+        "totalTax": 0
+      }
+    },
+    {
+      "id": "GC-02",
+      "name": "低收入免个税+日常外卖网购",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 4500,
+        "socialSecurityRate": 0.1,
+        "monthlyEcommerce": 1200,
+        "monthlyDining": 800
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 0,
+        "annualIit": 0,
+        "totalVat": 2200.04,
+        "totalExcise": 0,
+        "totalSurtax": 264.01,
+        "totalIndirectTax": 2464.05,
+        "totalTax": 2464.05
+      }
+    },
+    {
+      "id": "GC-03",
+      "name": "精确起征点5000元零社保边界",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 5000,
+        "socialSecurityRate": 0,
+        "monthlyEcommerce": 1000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 0,
+        "annualIit": 0,
+        "totalVat": 1380.53,
+        "totalExcise": 0,
+        "totalSurtax": 165.66,
+        "totalIndirectTax": 1546.19,
+        "totalTax": 1546.19
+      }
+    },
+    {
+      "id": "GC-04",
+      "name": "低中收入+租房扣除（1档个税3%）",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 10000,
+        "socialSecurityRate": 0.105,
+        "housingMode": "rent",
+        "housingMonthlyCost": 2500,
+        "monthlyDining": 1500,
+        "monthlyEcommerce": 1500
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 1,
+        "annualIit": 882,
+        "totalVat": 3089.67,
+        "totalExcise": 0,
+        "totalSurtax": 370.76,
+        "totalIndirectTax": 3460.43,
+        "totalTax": 4342.43
+      }
+    },
+    {
+      "id": "GC-05",
+      "name": "中等收入+首套房贷扣除（2档个税10%）",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 18000,
+        "socialSecurityRate": 0.105,
+        "housingMode": "mortgage",
+        "housingMonthlyCost": 5000,
+        "monthlyFuel": 800,
+        "monthlyEcommerce": 2500,
+        "monthlyDining": 2000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 2,
+        "annualIit": 9612,
+        "totalVat": 5914.24,
+        "totalExcise": 1824,
+        "totalSurtax": 928.59,
+        "totalIndirectTax": 8666.83,
+        "totalTax": 18278.83
+      }
+    },
+    {
+      "id": "GC-06",
+      "name": "高频加油通勤场景",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 15000,
+        "socialSecurityRate": 0.105,
+        "monthlyFuel": 2500,
+        "monthlyDining": 1000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 2,
+        "annualIit": 7590,
+        "totalVat": 4130.58,
+        "totalExcise": 5700,
+        "totalSurtax": 1179.67,
+        "totalIndirectTax": 11010.25,
+        "totalTax": 18600.25
+      }
+    },
+    {
+      "id": "GC-07",
+      "name": "高频烟酒消费场景",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 15000,
+        "socialSecurityRate": 0.105,
+        "monthlyTobaccoAlcohol": 2000,
+        "monthlyDining": 1000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 2,
+        "annualIit": 7590,
+        "totalVat": 3440.31,
+        "totalExcise": 6000,
+        "totalSurtax": 1132.84,
+        "totalIndirectTax": 10573.15,
+        "totalTax": 18163.15
+      }
+    },
+    {
+      "id": "GC-08",
+      "name": "高频网购+数码发烧友场景",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 25000,
+        "socialSecurityRate": 0.105,
+        "housingMode": "rent",
+        "housingMonthlyCost": 3500,
+        "monthlyDigital": 3000,
+        "monthlyEcommerce": 4000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 3,
+        "annualIit": 21180,
+        "totalVat": 9663.71,
+        "totalExcise": 0,
+        "totalSurtax": 1159.64,
+        "totalIndirectTax": 10823.35,
+        "totalTax": 32003.35
+      }
+    },
+    {
+      "id": "GC-09",
+      "name": "中高收入3档个税（20%）+房贷",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 30000,
+        "socialSecurityRate": 0.105,
+        "housingMode": "mortgage",
+        "housingMonthlyCost": 8000,
+        "monthlyFuel": 1200,
+        "monthlyDining": 3000,
+        "monthlyEcommerce": 3000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 3,
+        "annualIit": 33120,
+        "totalVat": 7835.97,
+        "totalExcise": 2736,
+        "totalSurtax": 1268.64,
+        "totalIndirectTax": 11840.61,
+        "totalTax": 44960.61
+      }
+    },
+    {
+      "id": "GC-10",
+      "name": "高收入4档个税（25%）",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 40000,
+        "socialSecurityRate": 0.105,
+        "monthlyFuel": 1500,
+        "monthlyTobaccoAlcohol": 1000,
+        "monthlyDigital": 2000,
+        "monthlyDining": 4000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 4,
+        "annualIit": 60480,
+        "totalVat": 8929.37,
+        "totalExcise": 6420,
+        "totalSurtax": 1841.93,
+        "totalIndirectTax": 17191.3,
+        "totalTax": 77671.3
+      }
+    },
+    {
+      "id": "GC-11",
+      "name": "高收入5档个税（30%）+租房",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 60000,
+        "socialSecurityRate": 0.105,
+        "housingMode": "rent",
+        "housingMonthlyCost": 7000,
+        "monthlyTobaccoAlcohol": 1500,
+        "monthlyEcommerce": 5000,
+        "monthlyDining": 5000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 5,
+        "annualIit": 117000,
+        "totalVat": 12369.68,
+        "totalExcise": 4500,
+        "totalSurtax": 2024.37,
+        "totalIndirectTax": 18894.05,
+        "totalTax": 135894.05
+      }
+    },
+    {
+      "id": "GC-12",
+      "name": "超高收入6档个税（35%）+房贷",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 85000,
+        "socialSecurityRate": 0.1,
+        "housingMode": "mortgage",
+        "housingMonthlyCost": 15000,
+        "monthlyFuel": 2000,
+        "monthlyDigital": 4000,
+        "monthlyDining": 6000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 6,
+        "annualIit": 210180,
+        "totalVat": 12358.65,
+        "totalExcise": 4560,
+        "totalSurtax": 2030.24,
+        "totalIndirectTax": 18948.89,
+        "totalTax": 229128.89
+      }
+    },
+    {
+      "id": "GC-13",
+      "name": "顶格7档个税（45%）",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 120000,
+        "socialSecurityRate": 0.1,
+        "monthlyFuel": 3000,
+        "monthlyTobaccoAlcohol": 3000,
+        "monthlyDigital": 5000,
+        "monthlyEcommerce": 8000,
+        "monthlyDining": 8000
+      },
+      "expected": {
+        "ok": true,
+        "stage": "VERIFY_PASSED",
+        "bracketLevel": 7,
+        "annualIit": 374280,
+        "totalVat": 31664.04,
+        "totalExcise": 15840,
+        "totalSurtax": 5700.49,
+        "totalIndirectTax": 53204.53,
+        "totalTax": 427484.53
+      }
+    },
+    {
+      "id": "GC-14",
+      "name": "控制器Decode拦截：房贷利息与住房租金扣除互斥冲突",
+      "input": {
+        "regionId": "cn-2026",
+        "monthlyIncome": 15000,
+        "hasMortgageDeduction": true,
+        "hasRentDeduction": true
+      },
+      "expected": {
+        "ok": false,
+        "stage": "DECODE",
+        "clarificationField": "housingDeductionConflict"
+      }
+    },
+    {
+      "id": "GC-15",
+      "name": "控制器Fetch拦截：未知地区规则固件",
+      "input": {
+        "regionId": "unknown-9999",
+        "monthlyIncome": 10000
+      },
+      "expected": {
+        "ok": false,
+        "stage": "FETCH"
+      }
+    }
+  ]
+}

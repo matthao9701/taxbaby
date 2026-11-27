@@ -1,0 +1,93 @@
+{
+  "version": "cn-2026.1.0",
+  "region": "CN",
+  "currency": "CNY",
+  "title": "中国居民个人综合所得与消费隐形流转税估算规则库（2026 口径）",
+  "sources": [
+    {
+      "name": "中华人民共和国个人所得税法（综合所得起征点与专项扣除）",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193028/content.html"
+    },
+    {
+      "name": "个人所得税税率表（综合所得适用 3%-45% 七级超额累进）",
+      "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202402/P020240202362406243753.pdf"
+    },
+    {
+      "name": "国务院个人所得税专项附加扣除暂行办法（房贷利息与住房租金互斥）",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5209858/content.html"
+    },
+    {
+      "name": "中华人民共和国城市维护建设税法及附加计征依据",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html"
+    },
+    {
+      "name": "财政部 国家税务总局关于继续提高成品油消费税的通知（汽油 1.52 元/升）",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203976/content.html"
+    },
+    {
+      "name": "消费税政策调整与烟酒税目规范",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203098/content.html"
+    }
+  ],
+  "iit": {
+    "annualBasicDeduction": 60000,
+    "specialAdditionalDeductions": {
+      "mortgageInterestMonthly": 1000,
+      "rentMonthlyTier1": 1500
+    },
+    "brackets": [
+      { "level": 1, "upTo": 36000, "rate": 0.03, "quickDeduction": 0 },
+      { "level": 2, "upTo": 144000, "rate": 0.10, "quickDeduction": 2520 },
+      { "level": 3, "upTo": 300000, "rate": 0.20, "quickDeduction": 16920 },
+      { "level": 4, "upTo": 420000, "rate": 0.25, "quickDeduction": 31920 },
+      { "level": 5, "upTo": 660000, "rate": 0.30, "quickDeduction": 52920 },
+      { "level": 6, "upTo": 960000, "rate": 0.35, "quickDeduction": 85920 },
+      { "level": 7, "upTo": null, "rate": 0.45, "quickDeduction": 181920 }
+    ]
+  },
+  "surtax": {
+    "urbanMaintenanceRate": 0.07,
+    "educationSurchargeRate": 0.03,
+    "localEducationSurchargeRate": 0.02,
+    "combinedRateOnIndirectTax": 0.12,
+    "note": "市区口径：城建税 7% + 教育费附加 3% + 地方教育附加 2% = 12%，计税依据为实际缴纳的增值税与消费税之和。"
+  },
+  "consumptionCategories": {
+    "fuel": {
+      "label": "加油出行",
+      "vatRate": 0.13,
+      "exciseRateOnPrice": 0.19,
+      "exciseBasis": "参考 92# 汽油零售价约 8.0 元/升对应 1.52 元/升定额消费税（1.52/8.0 = 19% 含税零售价折算口径）"
+    },
+    "tobaccoAlcohol": {
+      "label": "烟酒消费",
+      "vatRate": 0.13,
+      "exciseRateOnPrice": 0.25,
+      "exciseBasis": "综合卷烟生产/批发环节与白酒 20% 从价+从量税在终端零售含税价中的隐含消费税估算口径（25%）"
+    },
+    "digital": {
+      "label": "数码电子",
+      "vatRate": 0.13,
+      "exciseRateOnPrice": 0,
+      "exciseBasis": "一般货物 13% 增值税"
+    },
+    "ecommerce": {
+      "label": "日常网购",
+      "vatRate": 0.13,
+      "exciseRateOnPrice": 0,
+      "exciseBasis": "日用百货等一般货物 13% 增值税"
+    },
+    "dining": {
+      "label": "餐饮外卖",
+      "vatRate": 0.06,
+      "exciseRateOnPrice": 0,
+      "exciseBasis": "生活服务/餐饮业一般纳税人 6% 增值税"
+    },
+    "housing": {
+      "label": "房租/房贷",
+      "vatRate": 0,
+      "exciseRateOnPrice": 0,
+      "exciseBasis": "个人住房贷款月供属金融本息偿还，个人住房租赁适用简化征收/免税优惠口径，消费端流转税按 0 估算"
+    }
+  }
+}
